@@ -5,6 +5,7 @@ use App\Models\City;
 use App\Models\Client;
 use App\Models\Country;
 use App\Models\State;
+use App\Models\Tenancy;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ClientFactory extends Factory
@@ -13,9 +14,10 @@ class ClientFactory extends Factory
 
     public function definition(): array
     {
-        $brazil = Country::where('code', 'BR')->first();
-        $state  = State::where('country_id', $brazil->id)->inRandomOrder()->first();
-        $city   = City::where('state_id', $state->id)->inRandomOrder()->first();
+        $brazil  = Country::where('code', 'BR')->first();
+        $state   = State::where('country_id', $brazil->id)->inRandomOrder()->first();
+        $city    = City::where('state_id', $state->id)->inRandomOrder()->first();
+        $tenancy = Tenancy::inRandomOrder()->first();
 
         return [
             'name'       => $this->faker->company(),
@@ -27,6 +29,7 @@ class ClientFactory extends Factory
             'state_id'   => $state->id,
             'country_id' => $brazil->id,
             'postcode'   => $this->faker->postcode(),
+            'tenancy_id' => $tenancy->id,
         ];
     }
 }
