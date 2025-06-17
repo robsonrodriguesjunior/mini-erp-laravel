@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+use App\Traits\BelongsToTenant;
 use App\Traits\HasAddress;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Client extends Model
 {
-    use HasFactory, HasUuids, SoftDeletes, HasAddress;
+    use HasFactory, HasUuids, SoftDeletes, HasAddress, BelongsToTenant;
 
     public $incrementing = false;
 
@@ -25,5 +26,6 @@ class Client extends Model
         'state',
         'postcode',
         'country',
+        'tenancy_id',
     ];
 }
